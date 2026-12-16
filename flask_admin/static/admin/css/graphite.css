@@ -153,6 +153,23 @@ input.btn, .submit-row .btn, .form-group .btn {
 }
 .submit-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 select, select.form-control { background:var(--background); color:var(--text); border:1px solid var(--control-border); border-radius:0; }
+/* Draw a single arrow on closed dropdowns, including WebKit on macOS.
+   List boxes and Select2's hidden backing fields need no arrow. */
+:root select:not([multiple]):is(:not([size]), [size="0"], [size="1"]):not(.select2-hidden-accessible) {
+    -webkit-appearance:none; appearance:none; border-radius:0;
+    padding-right:var(--select-inset, 28px) !important;
+    background-image:linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                     linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position:calc(100% - 14px) center, calc(100% - 9px) center;
+    background-size:5px 5px; background-repeat:no-repeat;
+}
+.model-list select.column-filter-input, .daterangepicker select {
+    --select-inset:22px;
+    background-position:calc(100% - 10px) center, calc(100% - 5px) center !important;
+}
+@media (forced-colors:active) {
+    :root select { appearance:auto !important; background-image:none !important; }
+}
 /* Select2 4, default theme. select2.css loads after this file, so these rules lead with :root to win ties. */
 :root .select2-container--default .select2-selection--single,
 :root .select2-container--default .select2-selection--multiple {
@@ -206,7 +223,7 @@ select, select.form-control { background:var(--background); color:var(--text); b
 .daterangepicker select.secondselect, .daterangepicker select.ampmselect {
     display:inline-block !important; width:auto !important; min-height:28px !important; height:28px !important; padding:2px 5px !important;
     font:12px/20px var(--font-sans) !important;
-    background:var(--background) !important; color:var(--text) !important; border:1px solid var(--control-border) !important; border-radius:0 !important;
+    background-color:var(--background) !important; color:var(--text) !important; border:1px solid var(--control-border) !important; border-radius:0 !important;
 }
 .daterangepicker select.monthselect { width:56% !important; }
 .daterangepicker select.yearselect { width:34% !important; }
@@ -545,7 +562,6 @@ select, select.form-control { background:var(--background); color:var(--text); b
 .model-list .column-filter-input { width:100%; min-width:80px; height:28px; min-height:28px!important; padding:4px 8px!important; font:12px var(--font-sans); color:var(--text); background:var(--background); border:1px solid var(--control-border); border-radius:0; }
 .model-list .column-filter-input::placeholder { color:var(--placeholder); }
 .model-list .column-filter-input:focus { outline:none; border-color:var(--text); }
-.model-list select.column-filter-input { -webkit-appearance:none; appearance:none; padding-right:22px!important; background-image:linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position:calc(100% - 12px) 12px, calc(100% - 8px) 12px; background-size:4px 4px; background-repeat:no-repeat; }
 
 /* Narrow screens: each filter is a two-line card-free group — name and operation share a line, the value fills the line below. */
 @media(max-width:767px) {
