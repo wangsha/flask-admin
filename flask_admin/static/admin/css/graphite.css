@@ -111,7 +111,6 @@ body > .container, body > .container-fluid { position:relative; padding:0 4vw 48
 .admin-card h2 { margin:18px 0 12px; }.admin-card p { color:var(--muted); font-size:14px; margin:0; }
 @media(max-width:800px) { .admin-grid { grid-template-columns:1fr; }.navbar { padding:14px 0; }.table td,.table th { white-space:nowrap; }.navbar-toggler { min-height:36px; }.navbar-collapse { padding:16px 0; } }
 .navbar.bg-dark { border-left:0; border-right:0; border-top:0; }
-.btn { min-height:32px; gap:8px; }
 .table input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) { min-height:32px; }
 .admin-mobile-brand { display:none; }
 .bootstrap-datetimepicker-widget,.datepicker { background:var(--surface); color:var(--text); border-color:var(--line); border-radius:0; }
@@ -128,6 +127,23 @@ input.btn { width: auto !important; min-height: 32px !important; }
 input.form-control, select.form-control { min-height: 38px; }
 input[type="checkbox"], input[type="radio"] { accent-color: #b7bba0; }
 hr { border-color: var(--line); }
+
+/* Custom views opt in with an admin-page wrapper. Match single-line
+   fields and actions to Select2 without resizing model list controls. */
+.admin-page h1 {
+    margin:0 0 16px; font-size:clamp(26px,3vw,32px); letter-spacing:-.035em;
+}
+.admin-page input.form-control:not([type="file"]):where(:not(.admin-form *, [type="checkbox"], [type="radio"])),
+.admin-page select.form-control:not([multiple]):where(:not(.admin-form *)) {
+    min-width:0; max-width:100%; height:38px; min-height:38px;
+    padding:6px 10px; font:14px/1.5 var(--font-sans);
+    letter-spacing:normal; text-transform:none;
+}
+.admin-page .btn { min-height:38px; max-width:100%; white-space:normal; }
+.admin-page label:has(> .form-control):where(:not(.admin-form *)) {
+    display:grid; gap:6px; min-width:0; margin:0;
+}
+.admin-page .form-row { row-gap:12px; }
 
 /* Match native, Select2 and submit controls to the dark admin surface. */
 input.btn, .submit-row .btn, .form-group .btn {
