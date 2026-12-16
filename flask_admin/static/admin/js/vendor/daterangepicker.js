@@ -933,6 +933,18 @@
             }
 
 
+            // Single datetime pickers can Apply without clicking a day.
+            // Keep range and date-only dropdowns as calendar navigation.
+            if (this.singleDatePicker && this.timePicker) {
+                var selected = this.endDate.clone().year(Number(year)).month(month);
+                if (this.minDate && selected.isBefore(this.minDate))
+                    selected = this.minDate.clone();
+                if (this.maxDate && selected.isAfter(this.maxDate))
+                    selected = this.maxDate.clone();
+                this.setCustomDates(selected.clone(), selected);
+                return;
+            }
+
             this[leftOrRight+'Calendar'].month.month(month).year(year);
             this.updateCalendars();
         },

@@ -272,7 +272,7 @@
   <script {{ admin_csp_nonce_attribute }} src="{{ admin_static.url(filename='vendor/leaflet/leaflet.js', v='1.0.2') }}" {{ admin_static.cdn_integrity('vendor/leaflet/leaflet.js') }}></script>
   <script {{ admin_csp_nonce_attribute }} src="{{ admin_static.url(filename='vendor/leaflet/leaflet.draw.js', v='0.4.6') }}" {{ admin_static.cdn_integrity('vendor/leaflet/leaflet.draw.js') }}></script>
   {% endif %}
-  <script {{ admin_csp_nonce_attribute }} src="{{ admin_static.url(filename='admin/js/vendor/daterangepicker.js') }}"></script>
+  <script {{ admin_csp_nonce_attribute }} src="{{ admin_static.url(filename='admin/js/vendor/daterangepicker.js', v='1.0.1') }}"></script>
   {% if editable_columns is defined and editable_columns %}
   <script {{ admin_csp_nonce_attribute }} src="{{ admin_static.url(filename='vendor/x-editable/js/bootstrap4-editable.min.js', v='1.5.1.1') }}" {{ admin_static.cdn_integrity('vendor/x-editable/js/bootstrap4-editable.min.js') }}></script>
   {% endif %}
