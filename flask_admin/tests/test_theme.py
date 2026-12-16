@@ -47,3 +47,19 @@ def test_legacy_fa_menu_icon_uses_local_styles(
     assert "admin/css/bootstrap4/admin.css" in html
     assert '<i class="admin-menu-icon fa-book" aria-hidden="true"></i>' in html
     assert FONT_AWESOME_CSS not in html
+
+
+@pytest.mark.parametrize("page", [0, 1, 2])
+def test_pager_arrows(app: Flask, page: int) -> None:
+    Admin(app, theme=GraphiteTheme())
+    with app.test_request_context("/admin/"):
+        lib = app.jinja_env.get_template("admin/lib.html").make_module({"_gettext": str})
+        simple = lib.simple_pager(page, page < 2, str)
+        numbered = lib.pager(page, 3, str)
+
+    for html in (simple, numbered):
+        assert 'aria-label="Previous page">&lsaquo;</a>' in html
+        assert 'aria-label="Next page">&rsaquo;</a>' in html
+    assert "&laquo;" not in simple and "&raquo;" not in simple
+    assert 'aria-label="First page">&laquo;</a>' in numbered
+    assert 'aria-label="Last page">&raquo;</a>' in numbered
