@@ -18,7 +18,7 @@ from flask_admin.model import base
 from flask_admin.model import filters
 from flask_admin.model.filters import BaseFilter
 from flask_admin.model.template import macro
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 
 
 class Model:
@@ -493,7 +493,7 @@ def test_custom_form(app: Flask, admin: Admin) -> None:
 
 @pytest.mark.filterwarnings("ignore:unclosed file:ResourceWarning")
 def test_modal_edit_bs4(app: Flask, babel: object | None) -> None:
-    admin_bs4 = Admin(app, theme=Bootstrap4Theme())
+    admin_bs4 = Admin(app, theme=AdminTheme())
 
     edit_modal_on = MockModelView(Model, edit_modal=True, endpoint="edit_modal_on")
     edit_modal_off = MockModelView(Model, edit_modal=False, endpoint="edit_modal_off")

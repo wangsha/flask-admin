@@ -1,4 +1,5 @@
 import os.path as op
+import secrets
 import typing as t
 import warnings
 from functools import wraps
@@ -8,11 +9,13 @@ from flask import current_app
 from flask import Flask
 from flask import g
 from flask import render_template
+from flask import request
 from flask import url_for
 from flask.typing import ResponseReturnValue
 from flask.views import MethodView
 from flask.views import View
 from markupsafe import Markup
+from werkzeug.wrappers import Response
 
 from flask_admin import babel
 from flask_admin import helpers as h
@@ -27,7 +30,7 @@ from flask_admin.menu import MenuCategory
 from flask_admin.menu import MenuLink
 from flask_admin.menu import MenuView
 from flask_admin.menu import SubMenuCategory
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 from flask_admin.theme import Theme
 
 
@@ -336,6 +339,8 @@ class BaseView(BaseViewClass, metaclass=AdminViewMeta):
         for url, name, methods in self._urls:  # type: ignore[attr-defined]
             self.blueprint.add_url_rule(url, name, getattr(self, name), methods=methods)
 
+        self.blueprint.after_request(self.admin._apply_security_headers)
+
         return self.blueprint
 
     def render(self, template: str, **kwargs: t.Any) -> str:
@@ -556,6 +561,8 @@ class Admin:
         category_icon_classes: dict[str, str] | None = None,
         host: str | None = None,
         csp_nonce_generator: t.Callable[[], t.Any] | None = None,
+        security_headers: bool = True,
+        csp: bool = False,
     ) -> None:
         """
         Constructor.
@@ -582,7 +589,7 @@ class Admin:
             Static URL Path. If provided, this specifies the default path to the static
             url directory for all its views. Can be overridden in view configuration.
         :param theme:
-            Base theme. Defaults to `Bootstrap4Theme()`.
+            Base theme. Defaults to `AdminTheme()`.
         :param category_icon_classes:
             A dict of category names as keys and html classes as values to be added to
             menu category icons. Example: {'Favorites': 'glyphicon glyphicon-star'}
@@ -610,12 +617,16 @@ class Admin:
         self.static_url_path = static_url_path
         self.subdomain = subdomain
         self.host = host
-        self.theme: Theme = theme or Bootstrap4Theme()
+        self.theme: Theme = theme or AdminTheme()
         self.category_icon_classes = category_icon_classes or dict()
 
         self._validate_admin_host_and_subdomain()
 
         self.csp_nonce_generator = csp_nonce_generator
+        self.security_headers = security_headers
+        self.csp = csp
+        if self.csp and self.csp_nonce_generator is None:
+            self.csp_nonce_generator = self._default_csp_nonce_generator
 
         # Add index view
         self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
@@ -623,6 +634,37 @@ class Admin:
         # Register with application
         if app is not None:
             self._init_extension()
+
+    def _default_csp_nonce_generator(self) -> str:
+        nonce: str | None = getattr(g, "_flask_admin_csp_nonce", None)
+        if nonce is None:
+            nonce = secrets.token_urlsafe(16)
+            g._flask_admin_csp_nonce = nonce
+        return nonce
+
+    def _apply_security_headers(self, response: Response) -> Response:
+        if self.security_headers:
+            response.headers.setdefault("X-Frame-Options", "DENY")
+            response.headers.setdefault("X-Content-Type-Options", "nosniff")
+            response.headers.setdefault("Referrer-Policy", "no-referrer")
+            if not (request.endpoint and request.endpoint.endswith(".static")):
+                response.headers.setdefault("Cache-Control", "no-store")
+        if self.csp and self.csp_nonce_generator is not None:
+            nonce = self.csp_nonce_generator()
+            response.headers.setdefault(
+                "Content-Security-Policy",
+                (
+                    f"default-src 'self'; "
+                    f"script-src 'self' 'nonce-{nonce}'; "
+                    f"style-src 'self' 'unsafe-inline'; "
+                    f"img-src 'self' data:; "
+                    f"font-src 'self' data:; "
+                    f"object-src 'none'; "
+                    f"base-uri 'self'; "
+                    f"frame-ancestors 'none'"
+                ),
+            )
+        return response
 
     def _validate_admin_host_and_subdomain(self) -> None:
         if self.subdomain is not None and self.host is not None:

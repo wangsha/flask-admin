@@ -3,7 +3,7 @@
 
     var root = document.documentElement;
     var preference = window.matchMedia('(prefers-color-scheme: dark)');
-    var storageKey = 'flask-admin-graphite-theme';
+    var storageKey = 'flask-admin-ui-theme';
     var selectedTheme = null;
     try {
         var saved = window.localStorage.getItem(storageKey);
@@ -22,7 +22,7 @@
                     select.select2({
                         width: '100%',
                         minimumResultsForSearch: 10,
-                        dropdownCssClass: 'graphite-form-dropdown'
+                        dropdownCssClass: 'admin-form-dropdown'
                     });
                 }
             });

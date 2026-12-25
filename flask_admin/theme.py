@@ -1,6 +1,5 @@
 import typing
 from dataclasses import dataclass
-from functools import partial
 
 
 @dataclass
@@ -10,46 +9,21 @@ class Theme:
 
 
 @dataclass
-class BootstrapTheme(Theme):
-    """
-    Bootstrap theme for Flask-Admin.
+class AdminTheme(Theme):
+    """Dark/light, high-contrast theme for dense administrative interfaces.
+
+    Uses bundled, self-hosted Bootstrap 4 components and JavaScript; no build
+    step is needed.
 
     Usage::
 
-        t = Bootstrap4Theme(
-            base_template='my_base.html', # relative your templates folder
-            swatch='cerulean',
-            fluid=True
-        )
-        admin = Admin(app, name='microblog', theme=t)
-    """
-
-    folder: typing.Literal["bootstrap4"]
-    base_template: str = "admin/base.html"
-    swatch: str = "default"
-    fluid: bool = False
-    stylesheets: tuple[str, ...] = ()
-
-
-Bootstrap4Theme = partial(BootstrapTheme, folder="bootstrap4")
-
-
-@dataclass
-class GraphiteTheme(BootstrapTheme):
-    """Dark, ivory-accented theme for dense administrative interfaces.
-
-    Uses the existing Bootstrap 4 components and JavaScript. Styles and
-    templates are bundled with Flask-Admin; no build step is needed.
-
-    Usage::
-
-        admin = Admin(app, name="My workspace", theme=GraphiteTheme())
+        admin = Admin(app, name="My workspace", theme=AdminTheme())
 
     Override the ``--background``, ``--surface``, ``--text``, ``--muted``, and
     ``--line`` CSS variables in a view's ``extra_css`` to customize the palette.
     """
 
     folder: typing.Literal["bootstrap4"] = "bootstrap4"
-    base_template: str = "admin/graphite_base.html"
+    base_template: str = "admin/base.html"
     fluid: bool = True
-    stylesheets: tuple[str, ...] = ("admin/css/graphite.css",)
+    stylesheets: tuple[str, ...] = ("admin/css/admin.bundle.min.css",)

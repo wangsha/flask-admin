@@ -11,7 +11,7 @@ from flask_admin.contrib import fileadmin
 from flask_admin.contrib.fileadmin import FileAdmin
 from flask_admin.contrib.fileadmin.azure import AzureFileAdmin
 from flask_admin.contrib.fileadmin.s3 import S3FileAdmin
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 
 
 class Base:
@@ -199,7 +199,7 @@ class Base:
             assert "😁" in rv.data.decode("utf-8")
 
         def test_modal_edit_bs4(self, app: Flask, babel: object | None) -> None:
-            admin_bs4 = Admin(app, theme=Bootstrap4Theme())
+            admin_bs4 = Admin(app, theme=AdminTheme())
 
             fileadmin_class = self.fileadmin_class()
             fileadmin_args, fileadmin_kwargs = self.fileadmin_args()
