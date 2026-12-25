@@ -1,7 +1,7 @@
 from flask import Flask
 from flask_admin import Admin
 from flask_admin.contrib.geoa import ModelView
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 from flask_sqlalchemy import SQLAlchemy
 from geoalchemy2.types import Geometry
 from sqlalchemy import Integer
@@ -11,7 +11,7 @@ from sqlalchemy.orm import mapped_column
 from testcontainers.postgres import PostgresContainer
 
 db = SQLAlchemy()
-admin = Admin(name="Example: GeoAlchemy", theme=Bootstrap4Theme())
+admin = Admin(name="Example: GeoAlchemy", theme=AdminTheme())
 
 
 def index():

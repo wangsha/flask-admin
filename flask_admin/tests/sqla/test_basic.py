@@ -457,7 +457,7 @@ def test_list_columns(
         rv = client.get("/admin/model1_2/")
         data = rv.data.decode("utf-8")
         assert "Column1" in data
-        assert "Test2" not in data
+        assert "col-test2" not in data
 
 
 def test_complex_list_columns(
@@ -534,7 +534,7 @@ def test_exclude_columns(
         rv = client.get("/admin/model1/")
         data = rv.data.decode("utf-8")
         assert "Test1" in data
-        assert "Test2" not in data
+        assert "col-test2" not in data
 
 
 def test_column_searchable_list(

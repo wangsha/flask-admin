@@ -3,7 +3,7 @@ from typing import Any
 
 from flask import Flask
 from flask_admin import Admin
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 from flask_talisman import Talisman
 
 app = Flask(__name__, template_folder="templates")
@@ -31,7 +31,7 @@ def index():
 admin = Admin(
     app,
     name="Example: Simple Views",
-    theme=Bootstrap4Theme(),
+    theme=AdminTheme(),
     csp_nonce_generator=csp_nonce_generator,
 )
 
