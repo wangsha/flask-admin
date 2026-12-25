@@ -3,14 +3,14 @@
 
 .. automodule:: flask_admin.theme
 
-    BootstrapTheme
-    --------------
+    Theme
+    -----
 
-    .. autoclass:: BootstrapTheme
+    .. autoclass:: Theme
         :members:
 
-    GraphiteTheme
-    -------------
+    AdminTheme
+    ----------
 
-    .. autoclass:: GraphiteTheme
+    .. autoclass:: AdminTheme
         :members:

@@ -583,8 +583,8 @@ Exception handling               To show exceptions on the output rather than
                                  see more :ref:`raise-exceptions-instead-of-flash`
 =============================== ==============================================
 
-**Note:** The ``FLASK_ADMIN_SWATCH``, ``FLASK_ADMIN_FLUID_LAYOUT`` variables are
-deprecated and moved to :class:`~flask_admin.theme.BootstrapTheme`
+**Note:** The ``FLASK_ADMIN_FLUID_LAYOUT`` variable is deprecated and moved to
+:class:`~flask_admin.theme.AdminTheme`.
 
 
 
@@ -737,40 +737,29 @@ If your view endpoint was defined like::
 
     admin.add_view(CustomView(name='Analytics', endpoint='analytics'))
 
-Graphite theme
--------------
+Built-in theme
+--------------
 
-For a dark interface with warm ivory text, square controls, and compact tables,
-select the bundled Graphite theme::
+``flask-admin-ui`` uses :class:`~flask_admin.theme.AdminTheme` by default,
+providing a dense light/dark administrative interface with self-hosted bundled
+CSS and JavaScript::
 
     from flask_admin import Admin
-    from flask_admin.theme import GraphiteTheme
+    from flask_admin.theme import AdminTheme
 
-    admin = Admin(app, name="My workspace", theme=GraphiteTheme())
+    admin = Admin(app, name="My workspace", theme=AdminTheme())
 
-The theme uses Bootstrap 4's existing forms, menus, and JavaScript. All theme
-CSS and templates are served locally by Flask-Admin; Bootstrap and vendor
-assets use the existing jsDelivr URLs. No frontend build or additional
-Python dependency is required. It works with all model backends and uses the
-application's configured admin name and navigation.
-
-Each project's login, chat, and other non-admin screens remain application
-owned. Custom admin templates should extend ``admin/master.html`` and keep
-``super()`` when overriding ``head_css`` to retain the theme styles.
+Custom admin templates should extend ``admin/master.html`` and keep ``super()``
+when overriding ``head_css`` to retain the theme styles.
 
 To adjust the palette, add a stylesheet to a view's ``extra_css`` and override
 ``--background``, ``--surface``, ``--text``, ``--muted``, and ``--line``. View
-styles are loaded after the theme. To keep the original appearance, explicitly
-select ``Bootstrap4Theme()``.
+styles are loaded after the theme.
 
-Bundled asset size
-------------------
+Bundled self-hosted assets
+--------------------------
 
-This slim fork loads Bootstrap 4.6.2, Bootswatch 4.6.2, Popper 1.16.1, jQuery
-3.7.1, and Select2 4.0.13 from jsDelivr's npm mirror. Other vendor CSS/JavaScript
-is served through ``admin/static.html`` from the pinned jsDelivr upstream
-release. Bootstrap's local stylesheets, scripts, and source maps are therefore
-not bundled. The
-Graphite theme and Flask-Admin's own CSS/JavaScript remain local. An internet
-connection to jsDelivr is required for Bootstrap and vendor assets, as before
+Core admin pages serve all CSS and JavaScript locally from Flask-Admin's static
+endpoint (``admin.bundle.min.css``, ``theme.js``, and ``admin.bundle.min.js``)
+with zero external CDN requests.
 this cleanup.
