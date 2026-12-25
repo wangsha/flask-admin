@@ -12,7 +12,7 @@ from flask_admin.contrib.fileadmin import FileAdmin
 from flask_admin.contrib.sqla import ModelView
 from flask_admin.menu import MenuDivider
 from flask_admin.menu import MenuLink
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import Boolean
 from sqlalchemy import DateTime
@@ -57,7 +57,7 @@ class MyAdminIndexView(AdminIndexView):
 admin = Admin(
     app,
     name="Example: Bootstrap4",
-    theme=Bootstrap4Theme(swatch="cosmo"),
+    theme=AdminTheme(),
     index_view=MyAdminIndexView(),
     category_icon_classes={
         "Menu": "fa fa-cog text-danger",

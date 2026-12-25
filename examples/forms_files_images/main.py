@@ -9,7 +9,7 @@ from flask_admin import Admin
 from flask_admin import form
 from flask_admin.contrib.sqla import ModelView
 from flask_admin.form import rules
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 from flask_sqlalchemy import SQLAlchemy
 from markupsafe import Markup
 from sqlalchemy import Boolean
@@ -32,7 +32,7 @@ app.config["DATABASE_FILE"] = "db.sqlite"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + app.config["DATABASE_FILE"]
 app.config["SQLALCHEMY_ECHO"] = False
 db = SQLAlchemy(app)
-admin = Admin(app, name="Example: Forms", theme=Bootstrap4Theme(swatch="cerulean"))
+admin = Admin(app, name="Example: Forms", theme=AdminTheme())
 
 
 @app.route("/")

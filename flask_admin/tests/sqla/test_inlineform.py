@@ -1,5 +1,4 @@
 import typing as t
-from typing import Optional
 
 from flask import Flask
 from sqlalchemy import Column
@@ -38,7 +37,7 @@ def test_inline_form(
             id = Column(Integer, primary_key=True)
             name = Column(String, unique=True)
 
-            def __init__(self, name: Optional[str] = None) -> None:
+            def __init__(self, name: str | None = None) -> None:
                 self.name = name  # type: ignore[assignment]
 
         class UserInfo(sqla_db_ext.Base):  # type: ignore[misc, name-defined]
@@ -153,7 +152,7 @@ def test_inline_form_required(
             id = Column(Integer, primary_key=True)
             name: str | None = Column(String, unique=True)  # type: ignore[assignment]
 
-            def __init__(self, name: Optional[str] = None) -> None:
+            def __init__(self, name: str | None = None) -> None:
                 self.name = name
 
         class UserEmail(sqla_db_ext.Base):  # type: ignore[misc,name-defined]
@@ -219,7 +218,7 @@ def test_inline_form_ajax_fk(
             id = Column(Integer, primary_key=True)
             name: str | None = Column(String, unique=True)  # type: ignore[assignment]
 
-            def __init__(self, name: Optional[str] = None) -> None:
+            def __init__(self, name: str | None = None) -> None:
                 self.name = name
 
         class Tag(sqla_db_ext.Base):  # type: ignore[misc, name-defined]
@@ -309,7 +308,7 @@ def test_inline_form_base_class(
             id = Column(Integer, primary_key=True)
             name: str | None = Column(String, unique=True)  # type: ignore[assignment]
 
-            def __init__(self, name: Optional[str] = None) -> None:
+            def __init__(self, name: str | None = None) -> None:
                 self.name = name
 
         class UserEmail(sqla_db_ext.Base):  # type: ignore[misc, name-defined]

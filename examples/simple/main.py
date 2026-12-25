@@ -2,11 +2,11 @@ from flask import Flask
 from flask_admin import Admin
 from flask_admin import BaseView
 from flask_admin import expose
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 
 app = Flask(__name__, template_folder="templates")
 app.debug = True
-admin = Admin(app, name="Example: Simple Views", theme=Bootstrap4Theme())
+admin = Admin(app, name="Example: Simple Views", theme=AdminTheme())
 
 
 @app.route("/")

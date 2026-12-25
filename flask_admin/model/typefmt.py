@@ -38,7 +38,7 @@ def bool_formatter(view: T_MODEL_VIEW, value: t.Any, name: str) -> str:
     """
     glyph = "ok-circle" if value else "minus-sign"
     fa = "fa-check-circle" if value else "fa-minus-circle"
-    label = f'{name}: {"true" if value else "false"}'
+    label = f"{name}: {'true' if value else 'false'}"
     return Markup(
         f'<span class="fa {fa} glyphicon glyphicon-{glyph} '
         f'icon-{glyph}" role="img" title="{label}" aria-label="{label}"></span>'

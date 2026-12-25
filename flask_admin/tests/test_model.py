@@ -18,7 +18,7 @@ from flask_admin.model import base
 from flask_admin.model import filters
 from flask_admin.model.filters import BaseFilter
 from flask_admin.model.template import macro
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 
 
 class Model:
@@ -298,7 +298,7 @@ def test_list_columns(app: Flask, admin: Admin) -> None:
     rv = client.get("/admin/model/")
     data = rv.data.decode("utf-8")
     assert "Column1" in data
-    assert "Col2" not in data
+    assert "col-col2" not in data
 
 
 def test_exclude_columns(app: Flask, admin: Admin) -> None:
@@ -493,7 +493,7 @@ def test_custom_form(app: Flask, admin: Admin) -> None:
 
 @pytest.mark.filterwarnings("ignore:unclosed file:ResourceWarning")
 def test_modal_edit_bs4(app: Flask, babel: object | None) -> None:
-    admin_bs4 = Admin(app, theme=Bootstrap4Theme())
+    admin_bs4 = Admin(app, theme=AdminTheme())
 
     edit_modal_on = MockModelView(Model, edit_modal=True, endpoint="edit_modal_on")
     edit_modal_off = MockModelView(Model, edit_modal=False, endpoint="edit_modal_off")

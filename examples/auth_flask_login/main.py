@@ -13,7 +13,7 @@ from flask_admin import Admin
 from flask_admin import AdminIndexView
 from flask_admin import expose
 from flask_admin.contrib.sqla import ModelView
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf import FlaskForm
 from sqlalchemy import Integer
@@ -277,7 +277,7 @@ if __name__ == "__main__":
         app,
         name="Example: Auth",
         index_view=MyAdminIndexView(),
-        theme=Bootstrap4Theme(base_template="my_master.html", fluid=True),
+        theme=AdminTheme(base_template="my_master.html", fluid=True),
     )
 
     admin.add_view(MyModelView(User, db))

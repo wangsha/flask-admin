@@ -1,7 +1,7 @@
 from flask import Flask
 from flask_admin import Admin
 from flask_admin.contrib.sqla import ModelView
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import ForeignKey
 from sqlalchemy import Integer
@@ -21,7 +21,7 @@ db = SQLAlchemy(app)
 admin = Admin(
     app,
     name="Example: SQLAlchemy Association Proxy",
-    theme=Bootstrap4Theme(),
+    theme=AdminTheme(),
 )
 
 

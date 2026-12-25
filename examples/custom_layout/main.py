@@ -6,7 +6,7 @@ from flask_admin import Admin
 from flask_admin import AdminIndexView
 from flask_admin import expose
 from flask_admin.contrib.sqla import ModelView
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import func
 from sqlalchemy import Integer
@@ -48,7 +48,7 @@ admin = Admin(
     app,
     name="Example: Custom Layout",
     index_view=MyHomeView(),
-    theme=Bootstrap4Theme(base_template="admin/custom_layout.html"),
+    theme=AdminTheme(base_template="admin/custom_layout.html"),
 )
 
 

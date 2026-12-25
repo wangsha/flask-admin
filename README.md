@@ -1,183 +1,105 @@
-# Flask-Admin
+<h1 align="center">flask-admin-ui</h1>
 
-Flask-Admin is now part of Pallets-Eco, an open source organization managed by the
-Pallets team to facilitate community maintenance of Flask extensions. Please update
-your references to `https://github.com/pallets-eco/flask-admin.git`.
+<p align="center"><strong>Self-hosted, modern light/dark admin interface framework for Flask.</strong></p>
 
-[![image](https://github.com/pallets-eco/flask-admin/actions/workflows/tests.yaml/badge.svg?branch=master)](https://github.com/pallets-eco/flask-admin/actions/workflows/test.yaml)
+<p align="center">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB">
+  <img alt="Self-hosted assets" src="https://img.shields.io/badge/assets-self--hosted-00796B">
+  <img alt="Light/Dark UI" src="https://img.shields.io/badge/theme-light%2Fdark-1F2937">
+  <a href="https://github.com/wangsha/flask-admin-ui/blob/main/LICENSE.txt"><img alt="License BSD-3-Clause" src="https://img.shields.io/badge/license-BSD--3--Clause-brightgreen.svg"></a>
+</p>
 
-## Pallets Community Ecosystem
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#security">Security</a> ·
+  <a href="#why-a-separate-release">Why a separate release</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#coding-agents">Coding agents</a> ·
+  <a href="#credits">Credits</a>
+</p>
 
-> [!IMPORTANT]\
-> This project is part of the Pallets Community Ecosystem. Pallets is the open
-> source organization that maintains Flask; Pallets-Eco enables community
-> maintenance of related projects. If you are interested in helping maintain
-> this project, please reach out on [the Pallets Discord server][discord].
+A drop-in `flask_admin` replacement for Flask applications with a dense,
+light/dark UI and **3 self-hosted static assets** (`admin.bundle.min.css`,
+`theme.js`, `admin.bundle.min.js`) — zero external CDN calls on core pages.
 
-## Introduction
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/admin-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/admin-light.png">
+  <img src="docs/images/admin-dark.png" alt="flask-admin-ui dashboard showing the dark interface with navigation, view search, and model table." width="100%">
+</picture>
 
-Flask-Admin is a batteries-included, simple-to-use
-[Flask](https://flask.palletsprojects.com/) extension that lets you add admin
-interfaces to Flask applications. It is inspired by the *django-admin*
-package, but implemented in such a way that the developer has total
-control over the look, feel, functionality and user experience of the resulting
-application.
+## Features
 
-<img alt="image" src="https://github.com/user-attachments/assets/177c1ffd-1f55-4c0d-88a8-abce0d3371f6" />
+- **Drop-in `flask_admin` import** — swap `Flask-Admin` for `flask-admin-ui` in your dependencies without changing your Python imports.
+- **Modern light/dark UI** — high-contrast, dense administrative interface with instant light/dark switching before first paint (`theme.js`) and built-in navbar view search.
+- **3 bundled static requests** — merges Bootstrap 4, admin styles, and theme styles into `admin.bundle.min.css` and all 8 tail scripts into `admin.bundle.min.js` (down from 12 requests).
+- **All backends included** — SQLAlchemy (Flask-SQLAlchemy & Flask-SQLAlchemy-Lite), Peewee, PyMongo, MongoEngine, GeoAlchemy, FileAdmin (local, S3, Azure), and Redis CLI all render through the new UI automatically via optional extras.
+- **Coding agent skill** — installable skill guiding Flask admin setup, authentication, CSP nonces, and tests → [Coding agents](#coding-agents).
 
+## Security
 
-Out-of-the-box, Flask-Admin plays nicely with various ORM\'s, including
+Admin panels have high-privilege access to application data. `flask-admin-ui` reduces frontend and supply-chain exposure by default:
 
-- [SQLAlchemy](https://www.sqlalchemy.org/) (via either [Flask-SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/) or
-  [Flask-SQLAlchemy-Lite](https://flask-sqlalchemy-lite.readthedocs.io/))
-- [pymongo](https://pymongo.readthedocs.io/)
-- [MongoEngine](https://mongoengine.org/)
-- and [Peewee](https://github.com/coleifer/peewee).
+- **Self-hosted JS & CSS (supply-chain protection):** Core pages serve all JavaScript and CSS directly from your application's static endpoint — **no third-party CDNs, no external web fonts, and no remote Bootswatch themes**. Even if an upstream CDN is compromised, hijacked, or unreachable, your admin panel cannot execute third-party scripts from it, and it works out of the box in air-gapped or private networks.
+- **Strict Content Security Policy (CSP) support:** Pass `csp_nonce_generator` to `Admin(...)` to inject per-request nonces into every `<script>` and `<link>` tag.
+- **Minimal static surface:** Only 3 static files are loaded on standard pages (`admin.bundle.min.css`, `theme.js`, `admin.bundle.min.js`), with source map references stripped and Font Awesome replaced by inline/local SVG icons.
 
-It also boasts a simple file management interface and a [Redis client](https://redis.io/) console.
+## Why a separate release?
 
-The biggest feature of Flask-Admin is its flexibility. It aims to provide a
-set of simple tools that can be used to build admin interfaces of
-any complexity. To start off, you can create a very simple
-application in no time, with auto-generated CRUD-views for each of your
-models. Then you can further customize those views and forms as
-the need arises.
+This project started as a fork of [pallets-eco/flask-admin](https://github.com/pallets-eco/flask-admin) and diverged too far in design and scope for an upstream pull request:
 
-Flask-Admin is an active project, well-tested and production-ready.
+1. **Opinionated single theme:** Upstream `Flask-Admin` maintains backward compatibility for Bootstrap 4, Bootswatch swatches, and legacy CDN assets. `flask-admin-ui` removes `Bootstrap4Theme` and swatch/CDN logic to ship one cohesive light/dark theme.
+2. **Bundled, self-hosted assets:** Consolidating 12 static requests into 3 self-hosted bundles changes the static layout and removes individual vendored files from the wheel.
+3. **Independent release cadence:** Shipping as `flask-admin-ui` lets this UI and security model evolve without breaking upstream `Flask-Admin` users.
 
-## Examples
+## Quick start
 
-Several usage examples are included in the */examples* folder. Please add your own, or improve on the existing examples, and submit a *pull-request*.
+### 1. Install
 
-### How to run an example
-
-Clone the repository and navigate to an example (for this example we are using SQLAlchemy Example):
-
-```shell
-git clone https://github.com/pallets-eco/flask-admin.git
-cd flask-admin/examples/sqla
+```sh
+python -m pip install "flask-admin-ui[sqlalchemy]"
 ```
 
-> All examples use [`uv`](https://docs.astral.sh/uv/) to manage their dependencies and the developer environment.
+Other optional extras: `[sqlalchemy-lite]`, `[peewee]`, `[pymongo]`, `[mongoengine]`, `[geoalchemy]`, `[s3]`, `[azure-blob-storage]`, `[rediscli]`, `[export]`, `[images]`, `[translation]`, `[all]`.
 
-Run the example using `uv`, which will manage the environment and dependencies automatically:
+### 2. Add to your Flask app
 
-```shell
-uv run main.py
+```python
+from flask import Flask
+from flask_admin import Admin
+from flask_admin.contrib.sqla import ModelView
+
+app = Flask(__name__)
+app.secret_key = "change-me"
+
+admin = Admin(app, name="My Workspace")  # Uses AdminTheme() by default
+# admin.add_view(ModelView(User, db.session))
 ```
 
-Check the Flask app running on <http://localhost:5000>.
+Override `--background`, `--surface`, `--text`, `--muted`, and `--line` in a view's `extra_css` to customize the palette.
 
-## Documentation
+### 3. Rebuilding static bundles (contributors)
 
-Flask-Admin is extensively documented, you can find all of the
-documentation at <https://flask-admin.readthedocs.io/en/latest/>.
+Editable CSS and JS sources live in `assets/css/` and `assets/js/` (excluded from the wheel). After editing any source file, regenerate the bundles:
 
-The docs are auto-generated from the *.rst* files in the */doc* folder.
-If you come across any errors or if you think of anything else that
-should be included, feel free to make the changes and submit a *pull-request*.
-
-To build the docs in your local environment, from the project directory:
-
-```shell
-tox -e docs
+```sh
+python scripts/build_bundles.py
 ```
 
-## Installation
+## Coding agents
 
-To install Flask-Admin using pip, simply:
+Install the `flask-admin-ui` skill in a Flask repository to guide your coding agent through admin setup, access control, CSP nonces, and tests:
 
-```shell
-pip install flask-admin
+```sh
+npx skills add wangsha/flask-admin-ui --skill flask-admin-ui
 ```
 
-## Contributing
+## Credits
 
-If you are a developer working on and maintaining Flask-Admin, checkout the repo by doing:
+`flask-admin-ui` is an independent continuation of [Flask-Admin](https://github.com/pallets-eco/flask-admin), originally created by **Serge S. Koval** and maintained by the **Pallets Community Ecosystem** and its contributors. Thank you to everyone who built and maintained Flask-Admin.
 
-```shell
-git clone https://github.com/pallets-eco/flask-admin.git
-cd flask-admin
-```
+Maintained by [Sha (@wangsha)](https://github.com/wangsha).
 
-Flask-Admin uses [`uv`](https://docs.astral.sh/uv/) to manage its dependencies and developer environment. With
-the repository checked out, to install the minimum version of Python that Flask-Admin supports, create your
-virtual environment, and install the required dependencies, run:
+## License
 
-```shell
-uv sync
-```
-
-This will install Flask-Admin but without any of the optional extra dependencies, such as those for sqlalchemy
-or mongoengine support. To install all extras, run:
-
-```shell
-uv sync --extra all
-```
-
-Finally, enable pre-commit hooks:
-
-```shell
-pre-commit install
-```
-
-## Tests
-
-Tests are run with *pytest*. If you are not familiar with this package, you can find out more on [their website](https://pytest.org/).
-
-### Running tests inside the devcontainer (eg when using VS Code)
-
-If you are developing with the devcontainer configuration, then you can run tests directly using either of the following commands.
-
-To just run the test suite with the default python installation, use:
-
-```shell
-uv run pytest
-```
-
-To run the test suite against all supported python versions, and also run other checks performed by CI, use:
-
-```shell
-uv run tox
-```
-
-### Running tests as a one-off via docker-compose run / `make test`
-
-If you don't use devcontainers then you can run the tests using docker (you will need to install and setup docker yourself). Then you can use:
-
-```shell
-make test-in-docker
-```
-
-This will use the devcontainer docker-compose configuration to start up postgres, azurite and mongo.
-
-You can also run the full test suite including CI checks with:
-
-```shell
-make tox-in-docker
-```
-
-## 3rd Party Stuff
-
-Flask-Admin is built with the help of
-[Bootstrap](https://getbootstrap.com/),
-[Select2](https://github.com/ivaynberg/select2) and
-[Bootswatch](https://bootswatch.com/).
-
-If you want to localize your application, install the
-[Flask-Babel](https://pypi.python.org/pypi/Flask-Babel) package.
-
-You can help improve Flask-Admin\'s translations by opening a PR.
-## As a developer who's changed some text in Flask-Admin
-```bash
-uv sync --group docs
-cd babel
-./babel.sh --update
-```
-
-## As a translator who's updated some `.po`/`.mo` files
-Run `cd babel`
-Run `./babel.sh`
-
-<!-- refs -->
-[discord]: https://discord.gg/pallets
+Released under the [BSD-3-Clause license](LICENSE.txt), preserving the original Pallets Community Ecosystem copyright.

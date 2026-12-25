@@ -8,8 +8,6 @@ a { color:var(--text); text-underline-offset:4px; }
 a:hover { color:var(--hover-text); }
 .site-header { position:relative; display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:80px; padding:20px 4vw; border-bottom:1px solid var(--line); }
 .site-brand { display:flex; align-items:center; gap:12px; text-decoration:none; font-size:18px; font-weight:600; letter-spacing:.16em; }
-.site-mark { display:grid; place-items:center; width:23px; height:23px; border:1px solid var(--text); }
-.site-mark::after { content:""; width:7px; height:11px; border-left:2px solid var(--text); border-right:2px solid var(--text); transform:skew(-18deg); }
 .site-nav { display:flex; gap:24px; flex-wrap:wrap; }
 .site-nav a, .eyebrow, label, button, .button, .site-footer { font-family:var(--font-sans); font-size:var(--font-size-xs); letter-spacing:.06em; }
 .site-nav a { text-transform:uppercase; text-decoration:none; color:var(--muted); }
@@ -312,9 +310,9 @@ hr { border-color: var(--line); }
 .admin-form .submit-row .btn, .admin-form .inline-field > .btn {
     display:inline-flex; align-items:center; justify-content:center; font-size:13px;
 }
-/* graphite.js adds this class to plain form selects' dropdowns, which Select2 appends to <body>. */
-:root .graphite-form-dropdown .select2-results > .select2-results__options { margin:4px; padding:0; max-height:240px; font:14px/1.5 var(--font-sans); }
-.graphite-form-dropdown .select2-results__option { padding:8px 12px; }
+/* theme.js adds this class to plain form selects' dropdowns, which Select2 appends to <body>. */
+:root .admin-form-dropdown .select2-results > .select2-results__options { margin:4px; padding:0; max-height:240px; font:14px/1.5 var(--font-sans); }
+.admin-form-dropdown .select2-results__option { padding:8px 12px; }
 
 /* Bootstrap's bg-light utility also applies to dynamically added inline rows. */
 .admin-form .inline-field.card.bg-light { background:var(--surface, #191c18)!important; color:var(--text); border:1px solid var(--line); padding:16px; }
@@ -442,7 +440,6 @@ hr { border-color: var(--line); }
 #filter_form:not(:has(tr)) { margin-bottom:0; }
 
 .model-list .fa-minus-circle { color:var(--muted); }
-.site-mark { flex-shrink:0; }
 @media(max-width:575px) {
     .admin-mobile-brand { letter-spacing:.04em; max-width:calc(100% - 4vw - 140px); text-overflow:ellipsis; }
     .navbar { padding-right:56px; }

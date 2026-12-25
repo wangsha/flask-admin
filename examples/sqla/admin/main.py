@@ -8,7 +8,7 @@ from flask_admin.contrib.sqla import ModelView
 from flask_admin.contrib.sqla.filters import BaseSQLAFilter
 from flask_admin.contrib.sqla.filters import FilterEqual
 from flask_admin.form import rules
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 from markupsafe import Markup
 from wtforms import validators
 
@@ -315,7 +315,7 @@ class TreeView(ModelView):
         return super().render(template, foo="bar", **kwargs)
 
 
-admin = Admin(app, name="Example: SQLAlchemy", theme=Bootstrap4Theme(swatch="default"))
+admin = Admin(app, name="Example: SQLAlchemy", theme=AdminTheme())
 
 admin.add_view(UserAdmin(User, db))
 admin.add_view(ModelView(Tag, db))

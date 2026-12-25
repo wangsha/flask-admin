@@ -11,7 +11,7 @@ from flask import url_for
 from flask_admin import Admin
 from flask_admin import helpers as admin_helpers
 from flask_admin.contrib.sqla import ModelView
-from flask_admin.theme import Bootstrap4Theme
+from flask_admin.theme import AdminTheme
 from flask_security import current_user
 from flask_security import RoleMixin
 from flask_security import Security
@@ -59,7 +59,7 @@ db = SQLAlchemy(app)
 admin = Admin(
     app,
     name="Example: Auth",
-    theme=Bootstrap4Theme(base_template="my_master.html"),
+    theme=AdminTheme(base_template="my_master.html"),
 )
 
 

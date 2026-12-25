@@ -116,7 +116,7 @@ def _plain(value: t.Any) -> t.Any:
             for name in value._fields_ordered
             if getattr(value, name, None) not in (None, "", [], {})
         }
-    if isinstance(value, (list, tuple)):
+    if isinstance(value, list | tuple):
         return [_plain(v) for v in value]
     if isinstance(value, dict):
         return {k: _plain(v) for k, v in value.items()}

@@ -9,7 +9,7 @@ from flask_admin._compat import as_unicode
 from flask_admin._compat import itervalues
 
 
-def gridfs_content_type(data: t.Any) -> t.Optional[str]:
+def gridfs_content_type(data: t.Any) -> str | None:
     """Return the MIME type for a GridFS ``GridOut``/``GridFSProxy`` without
     triggering PyMongo's ``GridOut.contentType`` deprecation warning (slated
     for removal in PyMongo 5.0).
@@ -41,7 +41,7 @@ def gridfs_content_type(data: t.Any) -> t.Optional[str]:
     return None
 
 
-def _legacy_content_type(data: t.Any) -> t.Optional[str]:
+def _legacy_content_type(data: t.Any) -> str | None:
     # Reach into the raw BSON doc to avoid PyMongo's GridOut.contentType
     # deprecation warning. Drop this helper when PyMongo 5.0 removes the
     # property (#2920).

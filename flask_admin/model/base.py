@@ -6,10 +6,10 @@ import mimetypes
 import re
 import time
 import typing as t
-from urllib.parse import unquote
 import warnings
 from collections import OrderedDict
 from math import ceil
+from urllib.parse import unquote
 
 from flask import abort
 from flask import current_app
@@ -955,7 +955,8 @@ class BaseModelView(BaseView, ActionsMixin):
             Optional icon. Possible icon types:
 
              - `flask_admin.consts.ICON_TYPE_GLYPH` - Bootstrap glyph icon
-             - `flask_admin.consts.ICON_TYPE_FONT_AWESOME` - local icon selected by a legacy Font Awesome name
+             - `flask_admin.consts.ICON_TYPE_FONT_AWESOME` - local icon
+               selected by a legacy Font Awesome name
              - `flask_admin.consts.ICON_TYPE_IMAGE` - Image relative to Flask
                 static directory
              - `flask_admin.consts.ICON_TYPE_IMAGE_URL` - Image with full URL
@@ -2279,22 +2280,26 @@ class BaseModelView(BaseView, ActionsMixin):
         )
 
     def _link_reference_value(
-        self, model: T_ORM_MODEL, name: str, value: t.Any,
+        self,
+        model: T_ORM_MODEL,
+        name: str,
+        value: t.Any,
         formatters: T_COLUMN_FORMATTERS | None,
     ) -> t.Any:
         """Link registered, accessible model references in HTML views only."""
         # Explicit field formatters retain control of their own markup.
-        if name in (formatters or {}) or not self.admin:
+        admin = self.admin
+        if name in (formatters or {}) or admin is None:
             return value
 
         reference = self._get_field_value(model, name)
 
         def reference_link(record: t.Any, label: t.Any) -> t.Any:
-            for view in self.admin._views:
-                target_model = getattr(view, "model", None)
+            for view in admin._views:
                 if (
-                    isinstance(target_model, type)
-                    and isinstance(record, target_model)
+                    isinstance(view, BaseModelView)
+                    and isinstance(view.model, type)
+                    and isinstance(record, view.model)
                     and getattr(view, "can_view_details", False)
                     and view.is_accessible()
                 ):
@@ -2306,7 +2311,7 @@ class BaseModelView(BaseView, ActionsMixin):
                         ).format(url, label)
             return label
 
-        if isinstance(reference, (list, tuple)):
+        if isinstance(reference, list | tuple):
             # Only replace collection formatting when it contains model records.
             linked = [reference_link(record, str(record)) for record in reference]
             if any(isinstance(item, Markup) for item in linked):
