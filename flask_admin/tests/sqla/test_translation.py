@@ -15,6 +15,10 @@ from ..conftest import T_LITERAL_SESSION_OR_DB
 from .test_basic import create_models
 from .test_basic import CustomModelView
 
+pytestmark = pytest.mark.skip(
+    reason="Bundled translations are not shipped in flask-admin-ui"
+)
+
 
 @flask_babel_test_decorator
 def test_column_label_translation(

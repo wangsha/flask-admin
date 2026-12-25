@@ -72,7 +72,7 @@ class NestedRule(BaseRule):
 
     def __init__(
         self,
-        rules: t.Optional[T_RULES_SEQUENCE] = None,  # ruff: noqa
+        rules: T_RULES_SEQUENCE | None = None,  # ruff: noqa
         separator: str = "",
     ) -> None:
         """

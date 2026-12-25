@@ -237,7 +237,8 @@ class BaseView(BaseViewClass, metaclass=AdminViewMeta):
             Optional icon. Possible icon types:
 
              - `flask_admin.consts.ICON_TYPE_GLYPH` - Bootstrap glyph icon
-             - `flask_admin.consts.ICON_TYPE_FONT_AWESOME` - local icon selected by a legacy Font Awesome name
+             - `flask_admin.consts.ICON_TYPE_FONT_AWESOME` - local icon
+               selected by a legacy Font Awesome name
              - `flask_admin.consts.ICON_TYPE_IMAGE` - Image relative to Flask static
                 directory
              - `flask_admin.consts.ICON_TYPE_IMAGE_URL` - Image with full URL
@@ -929,7 +930,7 @@ class Admin:
         for p in admins:
             if p.endpoint == self.endpoint:
                 raise Exception(
-                    "Cannot have two Admin() instances with same" " endpoint name."
+                    "Cannot have two Admin() instances with same endpoint name."
                 )
 
             if p.url == self.url and p.subdomain == self.subdomain:

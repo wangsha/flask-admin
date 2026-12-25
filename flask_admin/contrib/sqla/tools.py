@@ -27,9 +27,7 @@ try:
 
     ASSOCIATION_PROXY = AssociationProxyExtensionType.ASSOCIATION_PROXY
 except ImportError:
-    from sqlalchemy.ext.associationproxy import (  # type: ignore[attr-defined, no-redef]
-        ASSOCIATION_PROXY,
-    )
+    from sqlalchemy.ext.associationproxy import ASSOCIATION_PROXY  # type: ignore[attr-defined, no-redef]
 
 from sqlalchemy import Column
 from sqlalchemy.exc import DBAPIError

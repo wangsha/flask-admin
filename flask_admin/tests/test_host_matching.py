@@ -140,16 +140,8 @@ def test_mounting_on_host(
     assert rv.status_code == 200
 
     # Check that static assets are embedded with the expected (relative) URLs
-    assert (
-        b'<link href="https://cdn.jsdelivr.net/npm/'
-        b'bootstrap@4.6.2/dist/css/bootstrap.min.css"'
-        in rv.data
-    )
-    assert (
-        b'<script  src="https://cdn.jsdelivr.net/npm/'
-        b'jquery@3.7.1/dist/jquery.min.js" type="text/javascript">'
-        in rv.data
-    )
+    assert b"admin/css/admin.bundle.min.css" in rv.data
+    assert b"admin/js/admin.bundle.min.js" in rv.data
 
     # test static files when url='/'
     with app.test_request_context("/", headers={"Host": "admin.test.localhost"}):
@@ -196,16 +188,8 @@ def test_mounting_on_wildcard_host(
         assert rv.status_code == 200
 
         # Check that static assets are embedded with the expected (relative) URLs
-        assert (
-            b'<link href="https://cdn.jsdelivr.net/npm/'
-            b'bootstrap@4.6.2/dist/css/bootstrap.min.css"'
-            in rv.data
-        )
-        assert (
-            b'<script  src="https://cdn.jsdelivr.net/npm/'
-            b'jquery@3.7.1/dist/jquery.min.js" type="text/javascript">'
-            in rv.data
-        )
+        assert b"admin/css/admin.bundle.min.css" in rv.data
+        assert b"admin/js/admin.bundle.min.js" in rv.data
 
         # test static files when url='/'
         with app.test_request_context("/"):

@@ -1,3 +1,5 @@
+import typing as t
+
 import pytest
 from flask import Flask
 
@@ -46,7 +48,9 @@ def test_legacy_fa_menu_icon_uses_local_styles(
 def test_pager_arrows(app: Flask, page: int) -> None:
     Admin(app, theme=AdminTheme())
     with app.test_request_context("/admin/"):
-        lib = app.jinja_env.get_template("admin/lib.html").make_module({"_gettext": str})
+        lib: t.Any = app.jinja_env.get_template("admin/lib.html").make_module(
+            {"_gettext": str}
+        )
         simple = lib.simple_pager(page, page < 2, str)
         numbered = lib.pager(page, 3, str)
 

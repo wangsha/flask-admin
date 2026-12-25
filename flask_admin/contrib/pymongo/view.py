@@ -101,7 +101,8 @@ class ModelView(BaseModelView):
             Optional icon. Possible icon types:
 
              - `flask_admin.consts.ICON_TYPE_GLYPH` - Bootstrap glyph icon
-             - `flask_admin.consts.ICON_TYPE_FONT_AWESOME` - local icon selected by a legacy Font Awesome name
+             - `flask_admin.consts.ICON_TYPE_FONT_AWESOME` - local icon
+               selected by a legacy Font Awesome name
              - `flask_admin.consts.ICON_TYPE_IMAGE` - Image relative to Flask static
                 directory
              - `flask_admin.consts.ICON_TYPE_IMAGE_URL` - Image with full URL

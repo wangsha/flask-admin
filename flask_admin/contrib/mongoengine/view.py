@@ -160,12 +160,12 @@ class ModelView(BaseModelView):
         Override this attribute to use a non-default converter.
     """
 
-    column_type_formatters: T_COLUMN_TYPE_FORMATTERS = DEFAULT_FORMATTERS
+    column_type_formatters: T_COLUMN_TYPE_FORMATTERS = DEFAULT_FORMATTERS  # type: ignore[assignment]
     """
         Customized type formatters for MongoEngine backend
     """
 
-    column_type_formatters_detail: T_COLUMN_TYPE_FORMATTERS = DEFAULT_DETAIL_FORMATTERS
+    column_type_formatters_detail: T_COLUMN_TYPE_FORMATTERS = DEFAULT_DETAIL_FORMATTERS  # type: ignore[assignment]
     """
         Customized details-page type formatters for MongoEngine backend
     """
@@ -294,7 +294,8 @@ class ModelView(BaseModelView):
             Optional icon. Possible icon types:
 
              - `flask_admin.consts.ICON_TYPE_GLYPH` - Bootstrap glyph icon
-             - `flask_admin.consts.ICON_TYPE_FONT_AWESOME` - local icon selected by a legacy Font Awesome name
+             - `flask_admin.consts.ICON_TYPE_FONT_AWESOME` - local icon
+               selected by a legacy Font Awesome name
              - `flask_admin.consts.ICON_TYPE_IMAGE` - Image relative to
                                                       Flask static directory
              - `flask_admin.consts.ICON_TYPE_IMAGE_URL` - Image with full URL

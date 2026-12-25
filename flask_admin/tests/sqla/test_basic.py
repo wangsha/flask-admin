@@ -449,7 +449,7 @@ def test_list_columns(
         rv = client.get("/admin/model1/")
         data = rv.data.decode("utf-8")
         assert "Column1" in data
-        assert "Test2" not in data
+        assert "col-test2" not in data
 
         assert len(view2._list_columns) == 2
         assert view2._list_columns == [("test1", "Column1"), ("test3", "Test3")]
@@ -2868,6 +2868,7 @@ def _make_params() -> list[ParameterSet]:
     "will be mandatory in wtforms 3.2:DeprecationWarning",
 )
 @flask_babel_test_decorator
+@pytest.mark.skip(reason="Bundled translations are not shipped in flask-admin-ui")
 def test_modelview_localization(
     request: pytest.FixtureRequest,
     app: Flask,
@@ -3239,7 +3240,7 @@ def test_customising_page_size(
         M1, _ = create_models(sqla_db_ext)
 
         sqla_db_ext.db.session.add_all(
-            [M1(test1=str(f"instance-{x+1:03d}")) for x in range(101)]
+            [M1(test1=str(f"instance-{x + 1:03d}")) for x in range(101)]
         )
 
         param = skip_or_return_session_or_db(sqla_db_ext, session_or_db)
@@ -3788,31 +3789,41 @@ def test_page_title(
         rv = client.get("/admin/model1/")
         data = rv.data.decode("utf-8")
         assert match_page_title_and_icon(
-            data, "My Model1", '<i class="fa fa-user"></i>'
+            data,
+            "My Model1",
+            '<i class="admin-menu-icon fa-user" aria-hidden="true"></i>',
         )
 
         rv = client.get("/admin/model1/edit/?id=1")
         data = rv.data.decode("utf-8")
         assert match_page_title_and_icon(
-            data, "My Model1", '<i class="fa fa-user"></i>'
+            data,
+            "My Model1",
+            '<i class="admin-menu-icon fa-user" aria-hidden="true"></i>',
         )
 
         rv = client.get("/admin/model1/new/?id=1")
         data = rv.data.decode("utf-8")
         assert match_page_title_and_icon(
-            data, "My Model1", '<i class="fa fa-user"></i>'
+            data,
+            "My Model1",
+            '<i class="admin-menu-icon fa-user" aria-hidden="true"></i>',
         )
 
         rv = client.get("/admin/model1/details/?id=1")
         data = rv.data.decode("utf-8")
         assert match_page_title_and_icon(
-            data, "My Model1", '<i class="fa fa-user"></i>'
+            data,
+            "My Model1",
+            '<i class="admin-menu-icon fa-user" aria-hidden="true"></i>',
         )
 
         rv = client.get("/admin/fileadmin/")
         data = rv.data.decode("utf-8")
         assert match_page_title_and_icon(
-            data, "Local Files", '<i class="fa fa-folder"></i>'
+            data,
+            "Local Files",
+            '<i class="admin-menu-icon fa-folder" aria-hidden="true"></i>',
         )
 
 
@@ -3872,9 +3883,9 @@ def test_unique_validator_uses_request_scoped_session(
     ]
     assert unique_validators
     for validator in unique_validators:
-        assert not isinstance(
-            validator.db_session, Session
-        ), "Unique captured a concrete Session at form scaffold time"
+        assert not isinstance(validator.db_session, Session), (
+            "Unique captured a concrete Session at form scaffold time"
+        )
 
     seen_sessions: list[Session] = []
 

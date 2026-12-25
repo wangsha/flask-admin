@@ -1130,7 +1130,7 @@ def test_customising_page_size(
     with app.app_context():
         M1, _ = create_models(db)
 
-        instances = [M1(f"instance-{x+1:03d}") for x in range(101)]
+        instances = [M1(f"instance-{x + 1:03d}") for x in range(101)]
         for instance in instances:
             instance.save()
 

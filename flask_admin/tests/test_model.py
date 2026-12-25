@@ -298,7 +298,7 @@ def test_list_columns(app: Flask, admin: Admin) -> None:
     rv = client.get("/admin/model/")
     data = rv.data.decode("utf-8")
     assert "Column1" in data
-    assert "Col2" not in data
+    assert "col-col2" not in data
 
 
 def test_exclude_columns(app: Flask, admin: Admin) -> None:
